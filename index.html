@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#02021a" />
+<title>Boa noite, Ana ✦</title>
+<meta name="description" content="Para Ana — uma noite estrelada, e a mais doce das bençãos." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-void:    #02021a;
+    --bg-mid:     #0a0e2a;
+    --bg-warm:    #1a1438;
+    --moon:       #fff4d6;
+    --moon-warm:  #ffd998;
+    --silver:     #dde4f2;
+    --lavender:   #c8bbf2;
+    --gold:       #ffd47a;
+    --cream:      #f4ecd8;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(34, 24, 70, 0.9) 0%, transparent 55%),
+      radial-gradient(ellipse at 25% 75%, rgba(8, 18, 52, 0.7) 0%, transparent 55%),
+      var(--bg-void);
+    font-family: 'EB Garamond', 'Times New Roman', serif;
+    color: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 70% 32%, rgba(255, 220, 160, 0.12), transparent 35%),
+      radial-gradient(circle at 22% 78%, rgba(180, 160, 240, 0.06), transparent 38%);
+    pointer-events: none;
+    z-index: 1;
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0); }
+    to   { transform: translate(-2%, 1.5%); }
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.4) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.4) 0 1px, transparent 1px 3px);
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: block;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6vh 6vw;
+    text-align: center;
+  }
+
+  /* === Top eyebrow === */
+  .top {
+    opacity: 0;
+    animation: rise 1.6s cubic-bezier(.2,.7,.2,1) 0.4s forwards;
+  }
+
+  .eyebrow {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(11px, 2.5vw, 14px);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: rgba(220, 220, 250, 0.45);
+    margin-bottom: 0.7em;
+  }
+
+  .eyebrow .dot {
+    display: inline-block;
+    width: 3px; height: 3px;
+    background: var(--silver);
+    border-radius: 50%;
+    margin: 0 0.9em 3px;
+    vertical-align: middle;
+    box-shadow: 0 0 8px var(--silver);
+  }
+
+  .top-title {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(18px, 3.6vw, 26px);
+    line-height: 1;
+    color: rgba(240, 232, 220, 0.7);
+    letter-spacing: 0.04em;
+  }
+
+  .top-title em {
+    font-style: italic;
+    font-weight: 500;
+    background: linear-gradient(180deg, #fff4d6 0%, #ffd998 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 14px rgba(255, 212, 122, 0.4));
+  }
+
+  /* === Bottom message === */
+  .bottom {
+    opacity: 0;
+    animation: rise 2s cubic-bezier(.2,.7,.2,1) 1.5s forwards;
+    width: 100%;
+  }
+
+  .ornament {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.1em;
+    color: rgba(220, 220, 250, 0.55);
+    font-size: 14px;
+  }
+
+  .ornament .line {
+    display: inline-block;
+    width: clamp(40px, 12vw, 80px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(220, 220, 250, 0.65), transparent);
+  }
+
+  .ornament .star {
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(255, 212, 122, 0.6);
+  }
+
+  .greeting {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(20px, 5vw, 34px);
+    line-height: 1;
+    color: rgba(240, 232, 220, 0.78);
+    letter-spacing: 0.01em;
+    margin-bottom: 0.15em;
+  }
+
+  .name {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    font-size: clamp(70px, 17vw, 150px);
+    line-height: 0.9;
+    background: linear-gradient(180deg, #fffaf0 0%, #fff4d6 35%, #ffd998 75%, #c89860 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 28px rgba(255, 220, 160, 0.5));
+    letter-spacing: 0.01em;
+    display: inline-block;
+    margin-bottom: 0.25em;
+  }
+
+  .blessing {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(18px, 4.2vw, 28px);
+    line-height: 1.2;
+    color: var(--cream);
+    text-shadow: 0 0 20px rgba(200, 180, 240, 0.3);
+    letter-spacing: 0.02em;
+  }
+
+  .blessing .deus {
+    font-weight: 500;
+    background: linear-gradient(180deg, #fff4d6 0%, #c8bbf2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .signature {
+    margin-top: 1.6em;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: clamp(11px, 2.3vw, 13px);
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: lowercase;
+    color: rgba(220, 220, 250, 0.42);
+  }
+
+  .signature .sep {
+    margin: 0 0.7em;
+    color: var(--gold);
+  }
+
+  .hint {
+    position: fixed;
+    bottom: 1.4vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: lowercase;
+    color: rgba(220, 220, 250, 0.28);
+    pointer-events: none;
+    opacity: 0;
+    animation: rise 1.4s ease 3.2s forwards, breathe 4s ease-in-out 4.6s infinite;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hint { animation-name: rise, breathe; }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.25; }
+    50%      { opacity: 0.65; }
+  }
+
+  @media (max-width: 480px) {
+    .overlay { padding: 4vh 5vw; }
+  }
+
+  noscript .nojs {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #000; color: var(--cream);
+    font-style: italic; font-size: 20px;
+    padding: 30px; text-align: center; z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div class="overlay">
+
+  <header class="top">
+    <div class="eyebrow">para Ana<span class="dot"></span>com carinho</div>
+    <h1 class="top-title">uma noite <em>estrelada</em></h1>
+  </header>
+
+  <footer class="bottom">
+    <div class="ornament" aria-hidden="true">
+      <span class="line"></span><span class="star">✦</span><span class="line"></span>
+    </div>
+    <p class="greeting">boa noite,</p>
+    <p class="name">Ana.</p>
+    <p class="blessing">dorme com <span class="deus">Deus</span>.</p>
+    <div class="signature">
+      que os anjos<span class="sep">·</span>guardem o seu sono
+    </div>
+  </footer>
+
+</div>
+
+<div class="hint">toque para fazer um pedido às estrelas</div>
+
+<noscript><div class="nojs">esta página precisa de javascript ativado para você ver toda a magia ✦</div></noscript>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* =========================================================
+   RENDERER
+========================================================= */
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  alpha: true,
+  antialias: true,
+  powerPreference: 'high-performance'
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene  = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(
+  55, window.innerWidth / window.innerHeight, 0.1, 200
+);
+camera.position.set(0, 0, 14);
+
+/* =========================================================
+   STAR SPRITE TEXTURE (soft additive glow)
+========================================================= */
+function makeStarTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0,    'rgba(255,255,255,1)');
+  g.addColorStop(0.15, 'rgba(255,255,255,0.85)');
+  g.addColorStop(0.4,  'rgba(220,220,255,0.25)');
+  g.addColorStop(0.85, 'rgba(150,170,255,0.04)');
+  g.addColorStop(1,    'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  // crisp center
+  ctx.fillStyle = 'rgba(255,255,255,1)';
+  ctx.beginPath();
+  ctx.arc(64, 64, 1.4, 0, Math.PI * 2);
+  ctx.fill();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const starTex = makeStarTexture();
+
+/* =========================================================
+   STREAK TEXTURE (for shooting stars)
+========================================================= */
+function makeStreakTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 32;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 16, 256, 16);
+  g.addColorStop(0,    'rgba(255,255,255,0)');
+  g.addColorStop(0.55, 'rgba(255,232,180,0.15)');
+  g.addColorStop(0.85, 'rgba(255,250,225,0.7)');
+  g.addColorStop(0.97, 'rgba(255,255,255,1)');
+  g.addColorStop(1,    'rgba(255,255,255,1)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 32);
+  const v = ctx.createLinearGradient(0, 0, 0, 32);
+  v.addColorStop(0,    'rgba(0,0,0,1)');
+  v.addColorStop(0.5,  'rgba(0,0,0,0)');
+  v.addColorStop(1,    'rgba(0,0,0,1)');
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = v;
+  ctx.fillRect(0, 0, 256, 32);
+  ctx.globalCompositeOperation = 'source-over';
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const streakTex = makeStreakTexture();
+
+/* =========================================================
+   PROCEDURAL MOON TEXTURE
+========================================================= */
+function makeMoonTexture() {
+  const W = 1024, H = 512;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+
+  // base cream
+  ctx.fillStyle = '#fff4d6';
+  ctx.fillRect(0, 0, W, H);
+
+  // warm horizontal blush
+  const warm = ctx.createLinearGradient(0, 0, W, 0);
+  warm.addColorStop(0,    'rgba(255, 215, 160, 0.25)');
+  warm.addColorStop(0.5,  'rgba(255, 240, 200, 0)');
+  warm.addColorStop(1,    'rgba(255, 215, 160, 0.25)');
+  ctx.fillStyle = warm;
+  ctx.fillRect(0, 0, W, H);
+
+  // big maria (dark patches)
+  for (let i = 0; i < 8; i++) {
+    const x = Math.random() * W;
+    const y = Math.random() * H;
+    const r = 80 + Math.random() * 140;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0,    'rgba(170, 150, 120, 0.42)');
+    g.addColorStop(0.6,  'rgba(195, 175, 145, 0.18)');
+    g.addColorStop(1,    'rgba(255, 240, 200, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // many small craters
+  for (let i = 0; i < 70; i++) {
+    const x = Math.random() * W;
+    const y = Math.random() * H;
+    const r = 6 + Math.random() * 30;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0,    'rgba(140, 120, 95, 0.55)');
+    g.addColorStop(0.45, 'rgba(180, 160, 130, 0.25)');
+    g.addColorStop(1,    'rgba(255, 240, 200, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // bright crater rims
+  for (let i = 0; i < 14; i++) {
+    const x = Math.random() * W;
+    const y = Math.random() * H;
+    const r = 4 + Math.random() * 10;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255, 250, 220, 0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  // monochromatic noise
+  const imgData = ctx.getImageData(0, 0, W, H);
+  const d = imgData.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (Math.random() - 0.5) * 18;
+    d[i]   = Math.max(0, Math.min(255, d[i]   + n));
+    d[i+1] = Math.max(0, Math.min(255, d[i+1] + n * 0.95));
+    d[i+2] = Math.max(0, Math.min(255, d[i+2] + n * 0.85));
+  }
+  ctx.putImageData(imgData, 0, 0);
+
+  // soft vignette
+  const vg = ctx.createRadialGradient(W/2, H/2, H*0.3, W/2, H/2, H*0.6);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(50,40,30,0.15)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/* =========================================================
+   MOON
+========================================================= */
+const moonGroup = new THREE.Group();
+moonGroup.position.set(3.4, 1.6, -1.5);
+scene.add(moonGroup);
+
+const moonGeo = new THREE.SphereGeometry(1.7, 64, 64);
+const moonMat = new THREE.MeshBasicMaterial({
+  map: makeMoonTexture(),
+  toneMapped: false,
+});
+const moon = new THREE.Mesh(moonGeo, moonMat);
+moonGroup.add(moon);
+
+// Inner soft halo
+const haloInnerGeo = new THREE.SphereGeometry(1.95, 32, 32);
+const haloInnerMat = new THREE.MeshBasicMaterial({
+  color: 0xfff0c8,
+  transparent: true,
+  opacity: 0.18,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  side: THREE.BackSide,
+});
+moonGroup.add(new THREE.Mesh(haloInnerGeo, haloInnerMat));
+
+// Outer warm halo
+const haloOuterGeo = new THREE.SphereGeometry(2.6, 32, 32);
+const haloOuterMat = new THREE.MeshBasicMaterial({
+  color: 0xffc488,
+  transparent: true,
+  opacity: 0.07,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  side: THREE.BackSide,
+});
+moonGroup.add(new THREE.Mesh(haloOuterGeo, haloOuterMat));
+
+// Big atmospheric glow sprite behind
+const glowSpriteMat = new THREE.SpriteMaterial({
+  map: starTex,
+  color: 0xffd998,
+  transparent: true,
+  opacity: 0.55,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+});
+const moonGlow = new THREE.Sprite(glowSpriteMat);
+moonGlow.scale.set(9, 9, 1);
+moonGlow.position.set(0, 0, -0.5);
+moonGroup.add(moonGlow);
+
+/* =========================================================
+   STAR PALETTE
+========================================================= */
+const starPalette = [
+  new THREE.Color('#ffffff'),
+  new THREE.Color('#f8f4e8'),
+  new THREE.Color('#e8e8ff'),
+  new THREE.Color('#cdd8ff'),
+  new THREE.Color('#fff0c8'),
+  new THREE.Color('#d8c8ff'),
+  new THREE.Color('#a8c4ff'),
+];
+const pickStar = () => starPalette[Math.floor(Math.random() * starPalette.length)];
+
+/* =========================================================
+   STARFIELD
+========================================================= */
+const STAR_COUNT = 4500;
+const starGeo = new THREE.BufferGeometry();
+const starPos = new Float32Array(STAR_COUNT * 3);
+const starCol = new Float32Array(STAR_COUNT * 3);
+
+for (let i = 0; i < STAR_COUNT; i++) {
+  const radius = 6 + Math.pow(Math.random(), 0.4) * 28;
+  const theta  = Math.random() * Math.PI * 2;
+  const phi    = Math.acos(2 * Math.random() - 1);
+
+  const px = radius * Math.sin(phi) * Math.cos(theta);
+  const py = radius * Math.sin(phi) * Math.sin(theta);
+  const pz = radius * Math.cos(phi) * 0.4 - 4;
+
+  starPos[i*3]   = px;
+  starPos[i*3+1] = py;
+  starPos[i*3+2] = pz;
+
+  // bias brightness — most dim, some bright (powered random)
+  const bright = Math.pow(Math.random(), 2.2) * 0.85 + 0.15;
+  const c = pickStar();
+  starCol[i*3]   = c.r * bright;
+  starCol[i*3+1] = c.g * bright;
+  starCol[i*3+2] = c.b * bright;
+}
+
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+starGeo.setAttribute('color',    new THREE.BufferAttribute(starCol, 3));
+
+const starMat = new THREE.PointsMaterial({
+  size: 0.18,
+  map: starTex,
+  vertexColors: true,
+  transparent: true,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  sizeAttenuation: true,
+  opacity: 0.95,
+});
+const stars = new THREE.Points(starGeo, starMat);
+scene.add(stars);
+
+/* =========================================================
+   WISH STARS (a few extra-bright twinkling stars in front)
+========================================================= */
+const WISH_COUNT = 14;
+const wishStars = [];
+for (let i = 0; i < WISH_COUNT; i++) {
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: starTex,
+    color: pickStar(),
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    opacity: 1,
+  }));
+  const radius = 5 + Math.random() * 7;
+  const angle  = Math.random() * Math.PI * 2;
+  let x = Math.cos(angle) * radius;
+  let y = Math.sin(angle) * radius;
+  // avoid overlapping the moon area (right-upper quadrant)
+  if (x > 2 && y > 0.5) { x = -x; y = -y * 0.6; }
+  sprite.position.set(x, y, -1 + Math.random() * 1.5);
+  const baseScale = 0.45 + Math.random() * 0.5;
+  sprite.scale.setScalar(baseScale);
+  sprite.userData = {
+    base: baseScale,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.6 + Math.random() * 1.4,
+  };
+  scene.add(sprite);
+  wishStars.push(sprite);
+}
+
+/* =========================================================
+   FAR NEBULA HAZE
+========================================================= */
+const nebulaMat = new THREE.SpriteMaterial({
+  map: starTex,
+  color: 0x4a3a8a,
+  transparent: true,
+  opacity: 0.18,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+});
+const nebula1 = new THREE.Sprite(nebulaMat);
+nebula1.scale.set(28, 22, 1);
+nebula1.position.set(-6, -2, -10);
+scene.add(nebula1);
+
+const nebulaMat2 = nebulaMat.clone();
+nebulaMat2.color = new THREE.Color(0x2a4a8a);
+nebulaMat2.opacity = 0.13;
+const nebula2 = new THREE.Sprite(nebulaMat2);
+nebula2.scale.set(22, 18, 1);
+nebula2.position.set(8, 4, -12);
+scene.add(nebula2);
+
+/* =========================================================
+   SHOOTING STARS
+========================================================= */
+const shootingStars = [];
+
+function spawnShootingStar(opts = {}) {
+  const startX = opts.startX ?? (Math.random() * 24 - 8);
+  const startY = opts.startY ?? (5 + Math.random() * 5);
+  const angle  = opts.angle  ?? (Math.PI + Math.random() * 0.4 + 0.15);
+
+  const dx = Math.cos(angle);
+  const dy = Math.sin(angle);
+
+  const speed = opts.speed ?? (0.18 + Math.random() * 0.12);
+  const len   = opts.len   ?? (1.8 + Math.random() * 1.2);
+
+  const geom = new THREE.PlaneGeometry(len, 0.07);
+  const mat  = new THREE.MeshBasicMaterial({
+    map: streakTex,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    opacity: 0,
+    color: opts.color ?? 0xfff0c8,
+  });
+  const mesh = new THREE.Mesh(geom, mat);
+  mesh.position.set(startX, startY, opts.z ?? (-1 + Math.random()));
+  mesh.rotation.z = angle;
+  mesh.userData = {
+    vx: dx * speed,
+    vy: dy * speed,
+    age: 0,
+    life: 1.4 + Math.random() * 0.6,
+    halfWidth: len / 2,
+  };
+  scene.add(mesh);
+  shootingStars.push(mesh);
+
+  // bright head sprite
+  const headMat = new THREE.SpriteMaterial({
+    map: starTex,
+    color: opts.color ?? 0xffffff,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    opacity: 0,
+  });
+  const head = new THREE.Sprite(headMat);
+  head.scale.setScalar(0.6);
+  head.position.copy(mesh.position);
+  scene.add(head);
+  mesh.userData.head = head;
+}
+
+let nextSpawn = 2.5;
+let spawnTimer = 0;
+
+/* =========================================================
+   POINTER PARALLAX
+========================================================= */
+const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
+
+function setPointer(clientX, clientY) {
+  pointer.tx = (clientX / window.innerWidth  - 0.5) * 0.5;
+  pointer.ty = (clientY / window.innerHeight - 0.5) * 0.5;
+}
+
+window.addEventListener('mousemove', (e) => setPointer(e.clientX, e.clientY));
+window.addEventListener('touchmove', (e) => {
+  if (e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+
+/* =========================================================
+   CLICK → WISH
+========================================================= */
+const wishBursts = [];
+
+function makeWish(clientX, clientY) {
+  const ndcX =  (clientX / window.innerWidth)  * 2 - 1;
+  const ndcY = -(clientY / window.innerHeight) * 2 + 1;
+  const v = new THREE.Vector3(ndcX, ndcY, 0.5).unproject(camera);
+  const dir  = v.sub(camera.position).normalize();
+  const dist = -camera.position.z / dir.z;
+  const wp   = camera.position.clone().add(dir.multiplyScalar(dist));
+
+  const N = 50;
+  const pos = new Float32Array(N * 3);
+  const col = new Float32Array(N * 3);
+  const vel = [];
+
+  for (let i = 0; i < N; i++) {
+    pos[i*3]   = wp.x;
+    pos[i*3+1] = wp.y;
+    pos[i*3+2] = wp.z;
+    const c = pickStar();
+    col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
+
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 0.09 + 0.02;
+    vel.push({
+      x: Math.cos(angle) * speed,
+      y: Math.sin(angle) * speed,
+      z: (Math.random() - 0.5) * 0.04,
+    });
+  }
+
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color',    new THREE.BufferAttribute(col, 3));
+  const m = new THREE.PointsMaterial({
+    size: 0.18,
+    map: starTex,
+    vertexColors: true,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    opacity: 1,
+  });
+
+  const pts = new THREE.Points(g, m);
+  pts.userData = { life: 1, vel };
+  scene.add(pts);
+  wishBursts.push(pts);
+
+  // shooting star arriving at the wish point
+  const sx = wp.x + 6 + Math.random() * 4;
+  const sy = wp.y + 5 + Math.random() * 2;
+  const angle = Math.atan2(wp.y - sy, wp.x - sx);
+  spawnShootingStar({
+    startX: sx,
+    startY: sy,
+    angle: angle,
+    speed: 0.22,
+    len: 2.4,
+    z: wp.z,
+  });
+}
+
+window.addEventListener('click', (e) => makeWish(e.clientX, e.clientY));
+window.addEventListener('touchstart', (e) => {
+  if (e.touches[0]) makeWish(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+
+/* =========================================================
+   ANIMATE
+========================================================= */
+const clock = new THREE.Clock();
+
+function animate() {
+  const t  = clock.getElapsedTime();
+  const dt = Math.min(clock.getDelta(), 0.05);
+
+  // smooth pointer
+  pointer.x += (pointer.tx - pointer.x) * 0.05;
+  pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+  // camera parallax
+  camera.position.x = pointer.x * 1.5;
+  camera.position.y = -pointer.y * 1.2;
+  camera.lookAt(0, 0, 0);
+
+  // moon: slow self-rotation + bob
+  moon.rotation.y = t * 0.04;
+  moonGroup.position.y = 1.6 + Math.sin(t * 0.4) * 0.05;
+  moonGlow.material.opacity = 0.5 + Math.sin(t * 1.5) * 0.08;
+
+  // stars: gentle rotation
+  stars.rotation.y = t * 0.012;
+  stars.rotation.x = Math.sin(t * 0.05) * 0.02;
+  starMat.opacity  = 0.85 + Math.sin(t * 1.2) * 0.08;
+
+  // wish stars: dramatic twinkle
+  for (const s of wishStars) {
+    const u = s.userData;
+    const pulse = 1 + Math.sin(t * u.speed + u.phase) * 0.45;
+    s.scale.setScalar(u.base * pulse);
+    s.material.opacity = 0.6 + Math.sin(t * u.speed * 1.3 + u.phase) * 0.4;
+  }
+
+  // nebulas drift
+  nebula1.position.x = -6 + Math.sin(t * 0.1) * 0.4;
+  nebula2.position.y =  4 + Math.cos(t * 0.13) * 0.3;
+
+  // periodic shooting star spawns
+  spawnTimer += dt;
+  if (spawnTimer > nextSpawn) {
+    spawnShootingStar();
+    spawnTimer = 0;
+    nextSpawn = 3 + Math.random() * 5;
+  }
+
+  // update shooting stars
+  for (let i = shootingStars.length - 1; i >= 0; i--) {
+    const s = shootingStars[i];
+    const u = s.userData;
+    u.age += dt;
+
+    s.position.x += u.vx;
+    s.position.y += u.vy;
+
+    let opacity;
+    if (u.age < 0.25) opacity = u.age / 0.25;
+    else if (u.age > u.life - 0.6) opacity = Math.max(0, (u.life - u.age) / 0.6);
+    else opacity = 1;
+
+    s.material.opacity = opacity * 0.95;
+    if (u.head) {
+      // place head at the leading tip of the streak
+      u.head.position.x = s.position.x + Math.cos(s.rotation.z) * (u.halfWidth - 0.05);
+      u.head.position.y = s.position.y + Math.sin(s.rotation.z) * (u.halfWidth - 0.05);
+      u.head.position.z = s.position.z;
+      u.head.material.opacity = opacity;
+    }
+
+    if (u.age >= u.life) {
+      scene.remove(s);
+      if (u.head) {
+        scene.remove(u.head);
+        u.head.material.dispose();
+      }
+      s.geometry.dispose();
+      s.material.dispose();
+      shootingStars.splice(i, 1);
+    }
+  }
+
+  // update wish bursts
+  for (let i = wishBursts.length - 1; i >= 0; i--) {
+    const b = wishBursts[i];
+    b.userData.life -= dt * 0.55;
+    const pos = b.geometry.attributes.position.array;
+    const vel = b.userData.vel;
+    for (let j = 0; j < vel.length; j++) {
+      pos[j*3]   += vel[j].x;
+      pos[j*3+1] += vel[j].y;
+      pos[j*3+2] += vel[j].z;
+      vel[j].x *= 0.978;
+      vel[j].y *= 0.978;
+    }
+    b.geometry.attributes.position.needsUpdate = true;
+    b.material.opacity = Math.max(0, b.userData.life);
+
+    if (b.userData.life <= 0) {
+      scene.remove(b);
+      b.geometry.dispose();
+      b.material.dispose();
+      wishBursts.splice(i, 1);
+    }
+  }
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* =========================================================
+   RESIZE
+========================================================= */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/* =========================================================
+   WELCOME SHOOTING STARS
+========================================================= */
+setTimeout(() => spawnShootingStar({ startX: 8, startY: 6, angle: Math.PI + 0.45, speed: 0.22 }), 1200);
+setTimeout(() => spawnShootingStar({ startX: -6, startY: 5, angle: -0.4, speed: 0.18 }), 3500);
+</script>
+
+</body>
+</html>
